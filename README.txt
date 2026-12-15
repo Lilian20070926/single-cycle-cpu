@@ -5,25 +5,24 @@
 指令集: add sub and or slt lw sw beq
 目标:   熟悉 CPU 前端流程，不上板
 
-这份骨架里 RTL 只有端口和 TODO，逻辑留给你自己写；
-测试台、汇编器、Makefile 是完整可用的，省掉重复劳动。
+
 
 
 ----------------------------------------------------------------
  目录
 ----------------------------------------------------------------
-README.txt        本文件，先看这个
+README.txt        
 docs/design.txt   设计参考：编码表 / 模块清单 / 控制信号表 /
                   关键连线 / 常见坑  <-- 写代码时开着它
 
 Makefile
 .gitignore
 
-rtl/              RTL 骨架，10 个模块，只有端口
+rtl/              RTL 骨架，10 个模块
   pc.v            32 位 PC
   imem.v          指令存储器
   regfile.v       寄存器堆
-  signext.v       符号扩展（这个已经写好了，当风格参考）
+  signext.v       符号扩展
   alu.v           算术逻辑单元
   alucontrol.v    第二级译码
   control.v       主译码器
@@ -32,11 +31,11 @@ rtl/              RTL 骨架，10 个模块，只有端口
   cpu_top.v       顶层
 
 tb/
-  tb_cpu.v        顶层测试台（已写好，带自检和 PASS/FAIL）
+  tb_cpu.v        顶层测试台
   tb_alu.v        单个模块的 mini testbench 范例
 
 test/
-  asm.py          极简汇编器（已测过，可直接用）
+  asm.py          极简汇编器
   prog1.asm       8 条指令全覆盖测试
   prog2.asm       beq 循环 + 负数偏移测试
 
@@ -57,8 +56,7 @@ iverilog 是 4 态仿真器，能看到 x；verilator 是 2 态但检查更严�
 第 0 步  把整个目录 copy 进虚拟机，cd 进去，确认 make 能跑：
             make help
 
-第 1 步  读 docs/design.txt，把三张表过一遍。有想不通的地方
-         先改表，别急着写代码。
+第 1 步  读 docs/design.txt，把三张表过一遍。
 
 第 2 步  自底向上写，每写完一个模块立刻单独验一次，别攒着：
             iverilog -g2012 -Wall -o /tmp/t_alu rtl/alu.v tb/tb_alu.v
